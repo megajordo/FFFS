@@ -1,4 +1,4 @@
-import { makeClaude } from "../src/claudeShim.js";
+import { makeClaude } from "./claudeShim.js";
 // A tiny pretend Supabase that keeps rows in memory, so the connector can be checked without the internet.
 function fakeSb() {
   const rows = new Map(), leases = new Map(), profiles = [{ id: "u1", name: "Ann", email: "a@x.com" }, { id: "u2", name: "Bo", email: "b@x.com" }];
