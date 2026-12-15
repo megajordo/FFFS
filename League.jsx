@@ -390,7 +390,7 @@ const FB_SCORING = [
   { label: "Sack", pts: 1 }, { label: "Interception caught", pts: 2 }, { label: "Fumble recovery", pts: 2 }, { label: "Defensive safety", pts: 2 }, { label: "Blocked kick", pts: 2 },
   { label: "Defensive / special teams TD", pts: 6 }, { label: "Solo tackle", pts: 1.5 }, { label: "Assisted tackle", pts: 0.75 }, { label: "Tackle for loss", pts: 2.5 },
   { label: "Field goal made (original sheet)", pts: 3 }, { label: "Extra point made (original sheet)", pts: 1 },
-  { label: "Participation (everyone who plays)", pts: 3 }, { label: "Catastrophe (injury / ejection)", pts: -5 },
+  { label: "Participation (everyone who plays)", pts: 3 }, { label: "Catastrophe (ejection)", pts: -5 },
 ];
 const FB_COLUMNS = [
   { k: "passCmp", label: "Cmp", g: "Passing", tip: "Completions" }, { k: "passAtt", label: "Att", g: "Passing", tip: "Pass attempts" },
@@ -679,7 +679,7 @@ function simFootball(teamA, teamB, roles, duration) {
     roster.forEach((p) => {
       if (out[p.n]) return;
       if (rnd() < catastropheChance(p, drivesPer * 2) * 0.45) {
-        const c = markCatastrophe(box, p, rnd() < 0.5 ? "suffers a devastating injury and is carried off the field" : "is ejected for a flagrant personal foul");
+        const c = markCatastrophe(box, p, "is ejected for a flagrant personal foul");
         out[p.n] = true;
         const s = teamA.includes(p) ? "A" : "B";
         log.push({ side: s, type: "catastrophe", player: p.n, pts: c.penalty, text: `DISASTER on drive ${driveNo}: ${p.n} ${c.text}! That costs ${Math.abs(c.penalty)} fantasy points and ${p.n} is done for the day.` });
@@ -1345,7 +1345,7 @@ function simBasketballOld(teamA, teamB, duration) {
     // rare catastrophe
     const cand = offense[Math.floor(rnd() * offense.length)];
     if (!out[cand.n] && rnd() < catastropheChance(cand, poss / 2) * 0.5) {
-      const c = markCatastrophe(box, cand, rnd() < 0.5 ? "goes down with a catastrophic injury" : "is ejected for a flagrant foul");
+      const c = markCatastrophe(box, cand, "is ejected for a flagrant foul");
       out[cand.n] = true;
       log.push({ side, type: "catastrophe", player: cand.n, text: `Possession ${i + 1}: DISASTER — ${cand.n} ${c.text}! That costs ${Math.abs(c.penalty)} fantasy points and ${cand.n} is done for the night.` });
       continue;
